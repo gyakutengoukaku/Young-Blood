@@ -29,15 +29,6 @@ mark{background:none;color:var(--mk);font-weight:800}
 .view{display:none}.view.on{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>
-h1 .pen{height:22px;width:auto;vertical-align:-3px;margin-right:7px}
-.hero.hero2{background:linear-gradient(180deg,rgba(0,30,98,.80),rgba(0,19,63,.93)),url(img/hiyoshi.jpg) center 35%/cover}
-.htop img.crest{width:auto!important;height:40px!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
-.ahead{background-size:cover!important;background-position:center!important}
-.kban{margin:14px 0 0;border-radius:16px;overflow:hidden;position:relative;height:120px;background:#001E62}
-.kban img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
-.kban span{position:absolute;left:12px;bottom:10px;color:#fff;font:700 13px "Shippori Mincho B1",serif;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-</style>
 </head>
 <body>
 
@@ -245,7 +236,6 @@ main{padding-bottom:90px}
 </style>
 <button class="ktp" id="ktp" aria-label="過去問タイマー"></button>
 <section class="view" id="v-kako"><div class="wrap" style="padding-bottom:80px">
-<div class="kban"><img src="img/hiyoshi.jpg" alt="日吉記念館"><span>日吉キャンパス・日吉記念館</span></div>
 <div class="sec"><h2>過去問演習</h2><p style="margin:0;color:var(--sub);font-size:14px">年度を選んで、時間を計って解く → 得点を記録 → 詰まった単語をその場で登録。登録した語はミス帳と復習に入ります。</p></div>
 <div class="ksum" id="ksum"></div>
 <ul class="klist" id="klist"></ul>
@@ -448,7 +438,7 @@ const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path
 const LOCK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>';
 const AIICON='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--navy)"/><path d="M9 21l3-10h8l3 10M12 17h8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SZ=20;
-const PUBIMG=1;const AREA=[['日吉','協生館'],['日吉','第2校舎'],['日吉','第3校舎'],['日吉','第4校舎A棟'],['日吉','第4校舎B棟'],['日吉','第4校舎独立館'],['日吉','第6校舎'],['日吉','第7校舎'],['日吉','第8校舎'],['日吉','来往舎'],['日吉','藤山記念館'],['日吉','塾生会館'],['日吉','日吉図書館'],['日吉','記念館'],['三田','幻の門'],['三田','東館'],['三田','南校舎'],['三田','西校舎'],['三田','北館'],['三田','三田メディアセンター'],['三田','図書館旧館'],['三田','三田演説館']];
+const AREA=[['日吉','協生館'],['日吉','第2校舎'],['日吉','第3校舎'],['日吉','第4校舎A棟'],['日吉','第4校舎B棟'],['日吉','第4校舎独立館'],['日吉','第6校舎'],['日吉','第7校舎'],['日吉','第8校舎'],['日吉','来往舎'],['日吉','藤山記念館'],['日吉','塾生会館'],['日吉','日吉図書館'],['日吉','記念館'],['三田','幻の門'],['三田','東館'],['三田','南校舎'],['三田','西校舎'],['三田','北館'],['三田','三田メディアセンター'],['三田','図書館旧館'],['三田','三田演説館']];
 const FLOORS=AREA.length, MITA=14;
 const an=f=>AREA[Math.max(0,Math.min(FLOORS-1,f))][1], ac=f=>AREA[Math.max(0,Math.min(FLOORS-1,f))][0];
 let W=[], RAW=[], P={}, S={rg:{sel:'b0',tgt:'all',n:'20',ord:'rand',dir:'ej'},order:'freq',test:'ej',voice:'auto',rate:1,mode:'fast',target:.9,maxRev:200,hide:true,tl:3,engine:'device'}, ST={days:{},bins:{},g:1,stages:{},miss:[],skip:{}};
@@ -692,7 +682,6 @@ function renderArea(f){
   const cur=curStage(), ks=floorStages(f), ids=ks.flatMap(stageIds), c=ks.filter(k=>ST.stages[k]).length;
   $('#aCamp').textContent=`${ac(f)}キャンパス・エリア ${f+1}/${FLOORS}`;
   $('#aName').textContent=an(f);
-  {const nm=an(f),img=PUBIMG?(ac(f)==='日吉'?'hiyoshi':''):(nm==='記念館'?'hiyoshi':nm==='図書館旧館'?'mita':ac(f)==='日吉'?'hiyoshi':'mita');$('.ahead').style.backgroundImage=img?`linear-gradient(180deg,rgba(0,30,98,.55),rgba(0,19,63,.85)),url(img/${img}.jpg)`:''}
   $('#aInfo').textContent=`${ks.length}ステージ・${ids.length}語・クリア ${c}/${ks.length}。${lvMix(ids).map(([l,n])=>`${LV[l]} ${n}`).join('・')}`;
   {const box=$('#tower'),Wd=Math.max(300,Math.min(box.clientWidth||360,760));let html='',pts=[],prog=0,y=50;
    html+=`<div class="sflag" style="top:0">START</div>`;
