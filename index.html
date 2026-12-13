@@ -368,7 +368,7 @@ button.ng{border-color:var(--C)!important;background:color-mix(in srgb,var(--C) 
 <p id="sync" style="margin:0">データを読み込み中…</p>
 <div class="grp" id="a2hs" hidden>iPhoneで使うとき<span>Safariの共有ボタン →「ホーム画面に追加」でアプリのように全画面で使えます。ホーム画面から開くと、学習記録がブラウザの自動削除の対象になりにくくなります。音が出ないときは本体の消音スイッチを確認してください。</span></div>
 <div class="grp">記録のバックアップ<span>機種変更やブラウザのデータ削除に備えて、学習記録をファイルに保存・復元できます。</span><div class="bkup"><button id="bkOut">ファイルに保存</button><button id="bkIn">ファイルから復元</button></div><input type="file" id="bkFile" accept="application/json,.json" hidden></div>
-<p style="margin:0;font-size:12px;color:var(--sub)">慶應義塾大学とは関係のない、個人が作った受験用の学習アプリです。単語の選定は商学部の英語の過去問（1996〜2026年度）の出題回数をもとにしていますが、例文はすべてオリジナルです。学習記録はこの端末のブラウザに保存されます。</p>
+<p style="margin:0;font-size:12px;color:var(--sub)">慶應義塾大学とは関係のない、個人が作った受験用の学習アプリです。単語の選定は商学部の英語の過去問（1996〜2026年度）の出題回数をもとにしていますが、例文はすべてオリジナルです。学習記録はこの端末のブラウザに保存されます。訪問者数だけを、個人を特定しない方法（GoatCounter、Cookieなし）で数えています。</p>
 <button class="danger" id="reset">学習記録をすべて消す</button>
 </div></div></section>
 </main>
@@ -1307,5 +1307,6 @@ body:has(#v-home.on) #count{visibility:hidden}
 @media (max-height:700px){.tcard .tag{display:none}.tcard .dots{display:none}.tcard .spk.pill{height:30px}.tcard .choices button::before{width:22px;height:22px;font-size:12px}.tcard .choices{gap:6px}}
 </style>
 <script>(function(){var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);var sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(ios){document.getElementById('a2hs').hidden=false;if(!sa&&!localStorage.getItem('a2hs_shown')){localStorage.setItem('a2hs_shown','1');setTimeout(function(){try{toast('ホーム画面に追加するとアプリのように使えます')}catch(e){}},1500)}}})();</script>
+<script data-goatcounter="https://youngblood-eitango.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
